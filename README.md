@@ -9,6 +9,22 @@ the `training-25plus` set, restricted to books {4, 6, 27, 29} and to pages set i
 are incunabula, early printed books rather than handwritten manuscripts, so glyph shapes repeat far
 more consistently than scribal hands would.
 
+## What a prediction looks like
+
+![Predicted character boxes on the top of test page 10](assets/stratified-test-page-10.jpg)
+
+The top of page 10, a held-out test page from book 4, predicted by the stratified-split model and
+de-tiled back to page coordinates. Each box is one predicted character, with its class above it.
+
+- The red-stroked capitals are found: the `Q` on line four and the `N` on line seven.
+- Many letters have no box. The ground truth is sparse, so an unboxed letter is not necessarily a
+  miss.
+- The first `q` on line seven has two boxes. A tile edge cuts through that letter, and the partial
+  box overlaps the full one too little (IoU 0.34, threshold 0.45) for non-maximum suppression to
+  drop it.
+- This is a good case, not an average one. Mean confidence on this page is 0.83, against 0.72 to
+  0.76 on the test pages from books 6, 27 and 29.
+
 ## The problem
 
 Page scans are too large to feed to a detector directly, and the targets are individual characters,
