@@ -303,3 +303,10 @@ of the split.
 ## Requirements
 
 See `requirements.txt`. Training needs a GPU; the pipeline and tests do not.
+
+## Licence
+
+The code, notebooks and trained weights are released under the GNU AGPL-3.0 (see `LICENSE`),
+the licence that applies to projects built on Ultralytics YOLOv8. The page images, and the tiles
+and labels cut from them, come from the ICDAR 2025 / FAU competition. They belong to their owners
+and are not covered by this licence.
